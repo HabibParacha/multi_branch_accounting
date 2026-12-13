@@ -1,0 +1,216 @@
+/* =============================================================
+   Shafaat ERP - Custom Global Styles
+   Loaded once in the layout head to avoid per-page duplication.
+   ============================================================= */
+
+/* --------------------------------------------------
+   1. Number input - hide spin buttons
+   -------------------------------------------------- */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+
+
+/* --------------------------------------------------
+   4. Utility colours
+   -------------------------------------------------- */
+.bg-skote {
+    background-color: #2a3042;
+    color: #e9ecef;
+}
+
+.unapproved-entry {
+    background-color: #fff3cd;
+}
+
+/* --------------------------------------------------
+   5. Buttons
+   -------------------------------------------------- */
+.btn-download {
+    background-color: #28a745;
+    color: #fff;
+}
+
+.btn-submit {
+    background-color: #556ee6;
+    color: #fff;
+}
+
+/* --------------------------------------------------
+   6. Sidebar - Always Dark (Tijarat Gold theme)
+   -------------------------------------------------- */
+:root {
+    --tijarat-gold: #d4a017;
+    --tijarat-gold-light: #f0c14b;
+    --tijarat-gold-dark: #b8860b;
+}
+
+.vertical-menu {
+    background: #0f0f0f !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+.navbar-brand-box {
+    background: #0f0f0f !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+#sidebar-menu .menu-title {
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 1.1rem 1.5rem .5rem;
+    margin-top: .5rem;
+    color: var(--tijarat-gold-light) !important;
+    opacity: .9;
+}
+
+#sidebar-menu ul li a {
+    display: flex;
+    align-items: center;
+    padding: .7rem 1.5rem;
+    font-size: .92rem;
+    font-weight: 500;
+    color: #c5c5c5 !important;
+    transition: all .2s ease;
+    position: relative;
+}
+
+#sidebar-menu ul li a:hover {
+    color: #ffffff !important;
+    background: rgba(212, 160, 23, .08) !important;
+}
+
+#sidebar-menu ul li.mm-active>a,
+#sidebar-menu ul li a.active {
+    color: var(--tijarat-gold-light) !important;
+    background: rgba(212, 160, 23, .12) !important;
+}
+
+#sidebar-menu ul li.mm-active>a::before,
+#sidebar-menu ul li a.active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, var(--tijarat-gold-light), var(--tijarat-gold-dark));
+    border-radius: 0 4px 4px 0;
+}
+
+#sidebar-menu ul li a i {
+    font-size: 1.25rem;
+    margin-right: .85rem;
+    width: 22px;
+    text-align: center;
+    color: #8a8a8a;
+    transition: color .2s ease;
+}
+
+#sidebar-menu ul li a:hover i,
+#sidebar-menu ul li.mm-active>a i,
+#sidebar-menu ul li a.active i {
+    color: var(--tijarat-gold-light) !important;
+}
+
+.vertical-menu .simplebar-scrollbar::before {
+    background: rgba(212, 160, 23, .45) !important;
+}
+
+/* --------------------------------------------------
+   7. Dashboard cards (shared across dashboards)
+   -------------------------------------------------- */
+.accounting-hero {
+    background:
+        radial-gradient(circle at top left, rgba(52, 195, 143, .22), transparent 30%),
+        linear-gradient(135deg, #0f1f3d 0%, #172b4d 52%, #1d4f73 100%);
+    border: 0;
+    color: #fff;
+    overflow: hidden;
+}
+
+.accounting-hero::after {
+    background: rgba(255, 255, 255, .08);
+    border-radius: 999px;
+    content: "";
+    height: 220px;
+    position: absolute;
+    right: -80px;
+    top: -90px;
+    width: 220px;
+}
+
+.dashboard-stat {
+    border: 0;
+    box-shadow: 0 .5rem 1rem rgba(15, 31, 61, .06);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.dashboard-stat:hover {
+    box-shadow: 0 .75rem 1.5rem rgba(15, 31, 61, .1);
+    transform: translateY(-3px);
+}
+
+.stat-icon {
+    align-items: center;
+    display: inline-flex;
+    height: 46px;
+    justify-content: center;
+    width: 46px;
+}
+
+.cash-flow-bar {
+    background: #eef3f8;
+    border-radius: 999px;
+    height: 8px;
+    overflow: hidden;
+}
+
+.cash-flow-bar span {
+    display: block;
+    height: 100%;
+}
+
+.quick-action-card {
+    border: 1px solid #edf1f5;
+    transition: border-color .2s ease, transform .2s ease;
+}
+
+.quick-action-card:hover {
+    border-color: #556ee6;
+    transform: translateY(-2px);
+}
+
+/* --------------------------------------------------
+   8. Permissions page (roles_permissions/show and edit)
+   -------------------------------------------------- */
+.accordion-button {
+    padding: 1.1rem 1.5rem;
+    font-size: 1.08rem;
+}
+
+.permission-table td {
+    padding: 1rem 1.25rem;
+    vertical-align: middle;
+}
+
+.permission-table tr:hover {
+    background-color: #f8f9fa;
+}
+
+.accordion-body {
+    border-top: 1px solid #dee2e6;
+}
+
+.form-check-input {
+    border-width: 2px;
+}
