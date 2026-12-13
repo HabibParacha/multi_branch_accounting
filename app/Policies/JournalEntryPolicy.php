@@ -10,25 +10,29 @@ class JournalEntryPolicy
 {
     private function canAccess(User $user, JournalEntry $journalEntry): bool
     {
-        $party = $journalEntry->party;
-        // Can access all sensitivities
-        if ($user->can('party_sensitivity.all')) {
-            return true;
-        }
+        // Party sensitivity is disabled: every party of the branch is visible.
+        // To enable it again, remove the next line and uncomment the block.
+        return true;
 
-        $levels = [
-            Sensitivity::LOW->value, // Everyone with access gets LOW
-        ];
+        // $party = $journalEntry->party;
+        // // Can access all sensitivities
+        // if ($user->can('party_sensitivity.all')) {
+        //     return true;
+        // }
+
+        // $levels = [
+        //     Sensitivity::LOW->value, // Everyone with access gets LOW
+        // ];
         
-        if ($user->can('party_sensitivity.medium')) {
-            $levels[] = Sensitivity::MEDIUM->value;
-        }
+        // if ($user->can('party_sensitivity.medium')) {
+        //     $levels[] = Sensitivity::MEDIUM->value;
+        // }
 
-        if ($user->can('party_sensitivity.high')) {
-            $levels[] = Sensitivity::HIGH->value;
-        }
+        // if ($user->can('party_sensitivity.high')) {
+        //     $levels[] = Sensitivity::HIGH->value;
+        // }
 
-        return in_array($party->sensitivity, $levels, true);
+        // return in_array($party->sensitivity, $levels, true);
     }
     
     /**

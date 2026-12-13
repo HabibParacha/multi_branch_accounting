@@ -101,7 +101,7 @@
                         <thead>
                             <tr>
                                 <th>Code</th>
-                                <th class="">Sensitivity</th>
+                                {{-- <th class="">Sensitivity</th> --}}
                                 <th>Name</th>
                                 <th>City</th>
                                 <th class="">phone/Whatsapp</th>
@@ -116,7 +116,7 @@
                             @foreach ($data as $row)
                                 <tr>
                                     <td>{{ $row->code }}</td>
-                                    <td class="">{{ $row->sensitivity }}</td>
+                                    {{-- <td class="">{{ $row->sensitivity }}</td> --}}
                                     <td>{{ $row->full_name }}</td>
                                     <td>{{ $row->city->name ?? '' }}</td>
                                     <td class="">{{ $row->whatsapp }}</td>

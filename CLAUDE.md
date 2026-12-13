@@ -21,9 +21,11 @@ were not part of the task.
   and raw `DB::table()` queries — treat them as legacy.
 - **Approval flow**: entries are created with `is_approved = false` unless the user has
   `journal_entries.auto_approve_entries`; approvers use the *Unapproved Entries* screen.
-- **Sensitivity**: parties are `low | medium | high` (`App\Enums\Sensitivity`). Visibility is
-  controlled by permissions `party_sensitivity.medium|high|all` through the `visibleTo($user)`
-  scope (Party, JournalEntry) and `PartyPolicy` / `JournalEntryPolicy`.
+- **Sensitivity (disabled, commented out 2026-12-13)**: parties are `low | medium | high`
+  (`App\Enums\Sensitivity`). The columns still exist, but the form field, filters, report columns,
+  dashboard cards and the `party_sensitivity.*` permissions are commented out or hidden, and
+  `visibleTo($user)` (Party, JournalEntry), `PartyPolicy` and `JournalEntryPolicy` allow every party
+  of the branch. Keep calling `visibleTo()` in new queries so it can be enabled again.
 - **No inventory**: the tea-lot inventory module (purchases, invoices, markas, statuses) was removed
   on 2026-12-13. The `drop_inventory_tables` migration drops its tables on older databases.
 - **Multi-branch**: covers Branch, User, Party and JournalEntry. See **section 7** and
@@ -61,7 +63,7 @@ php artisan branches:check             # read-only multi-branch data check (see 
 php artisan optimize:clear             # after config/route changes
 ```
 
-**Test baseline (2026-12-13):** 77 pass, 9 fail. The 9 failures are Breeze scaffold tests
+**Test baseline (2026-12-13):** 93 pass, 9 fail. The 9 failures are Breeze scaffold tests
 (auth screens rendering, `ProfileTest` 403 because of `users.profile_update`) — they were failing
 before multi-branch work. `tests/Feature/MultiBranchTest.php` is the reference for how to write tests here.
 
@@ -69,6 +71,8 @@ Seeded logins (`UserSeeder`, password `12345678`): `super_admin@tijaraterp.com` 
 branch 1: `admin@tijaraterp.com`, `accountant@tijaraterp.com`; branch 2 (local env only):
 `admin2@tijaraterp.com`, `accountant2@tijaraterp.com`. Default role permissions come from
 `RolePermissionSeeder` (additive, never removes UI-assigned permissions).
+For demos, `DEMO_LOGIN=true` in `.env` lists the super admin and the two branch admins on the login
+page (one click logs in). Never enable it on a server with real data.
 
 Do **not** run `vendor/bin/pint` over the whole repo: the code is not Pint-formatted and it would
 produce a giant unrelated diff. Format only the lines you touch.

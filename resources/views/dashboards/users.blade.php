@@ -349,10 +349,11 @@
                 <div class="card-body">
                     <div class="d-flex align-items-center">
                         <div class="flex-grow-1">
-                            <p class="text-muted fw-medium mb-2">Today's Balance (Public)</p>
+                            <p class="text-muted fw-medium mb-2">Today's Balance</p>
                             <h4 class="mb-1 fw-semibold">
-                                {{ number_format($totalTodayBalanceExcludingSensitiveParties, 2) }}</h4>
-                            <span class="text-muted font-size-12">Low & Medium sensitivity only</span>
+                                {{ number_format($totalTodayBalanceIncludingSensitiveParties, 2) }}</h4>
+                            {{-- <span class="text-muted font-size-12">Low & Medium sensitivity only</span> --}}
+                            <span class="text-muted font-size-12">All parties</span>
                         </div>
                         <div class="stat-icon primary">
                             <i class="bx bx-shield-quarter"></i>
@@ -369,10 +370,11 @@
                 <div class="card-body">
                     <div class="d-flex align-items-center">
                         <div class="flex-grow-1">
-                            <p class="text-muted fw-medium mb-2">Total Balance (Public)</p>
-                            <h4 class="mb-1 fw-semibold">{{ number_format($totalBalanceExcludingSensitiveParties, 2) }}
+                            <p class="text-muted fw-medium mb-2">Total Balance</p>
+                            <h4 class="mb-1 fw-semibold">{{ number_format($totalBalanceIncludingSensitiveParties, 2) }}
                             </h4>
-                            <span class="text-muted font-size-12">Low & Medium sensitivity only</span>
+                            {{-- <span class="text-muted font-size-12">Low & Medium sensitivity only</span> --}}
+                            <span class="text-muted font-size-12">All parties</span>
                         </div>
                         <div class="stat-icon info">
                             <i class="bx bx-shield-quarter"></i>
@@ -492,7 +494,7 @@
                 }
             });
 
-            // ---------- 2. Balance Exposure (Doughnut) ----------
+            {{-- // ---------- 2. Balance Exposure (Doughnut) ----------
             new Chart(document.getElementById('balanceExposureChart'), {
                 type: 'doughnut',
                 data: {
@@ -523,7 +525,7 @@
                         }
                     }
                 }
-            });
+            }); --}}
 
             // ---------- 3. Balance Trend (Bar) ----------
             const historyLabels = @json(collect($balanceHistories)->pluck('date'));

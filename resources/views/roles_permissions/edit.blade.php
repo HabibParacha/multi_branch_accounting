@@ -45,7 +45,8 @@
                     <div class="card-body p-0">
                         <div class="accordion" id="permissionsAccordion">
                             @foreach ($groupedPermissions as $moduleKey => $modulePermissions)
-                                <div class="accordion-item border-0 border-bottom">
+                                {{-- Party sensitivity is disabled: hidden only, so saving keeps the assigned permissions --}}
+                                <div class="accordion-item border-0 border-bottom {{ $moduleKey === 'party_sensitivity' ? 'd-none' : '' }}">
                                     <h2 class="accordion-header">
                                         <button class="accordion-button bg-light fw-semibold" type="button"
                                             data-bs-toggle="collapse"

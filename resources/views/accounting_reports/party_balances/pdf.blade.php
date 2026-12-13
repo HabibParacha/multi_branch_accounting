@@ -31,7 +31,7 @@
         <thead>
             <tr>
                 <th width="5%">Code</th>
-                <th width="8%" style="display: none;">Sensitivity</th>
+                {{-- <th width="8%" style="display: none;">Sensitivity</th> --}}
                 <th width="18%">Name</th>
                 <th width="12%">City</th>
                 <th width="14%" style="display: none;">Phone / WhatsApp</th>
@@ -44,7 +44,7 @@
             @forelse ($data as $row)
                 <tr>
                     <td>{{ $row->code }}</td>
-                    <td style="display: none;">{{ $row->sensitivity }}</td>
+                    {{-- <td style="display: none;">{{ $row->sensitivity }}</td> --}}
                     <td>{{ $row->full_name }}</td>
                     <td>{{ $row->city->name ?? '' }}</td>
                     <td style="display: none;">{{ trim(($row->phone ?? '') . ' ' . ($row->whatsapp ?? '')) }}</td>

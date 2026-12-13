@@ -164,6 +164,17 @@
         border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
     }
 
+    /* Branch name / Super Admin shown in the logo box */
+    .navbar-brand-box .brand-name {
+        display: block;
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--tijarat-gold-light);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
     /* ========== Menu Titles ========== */
     #sidebar-menu .menu-title {
         font-size: 0.7rem;

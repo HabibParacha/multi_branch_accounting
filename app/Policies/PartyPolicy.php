@@ -11,21 +11,25 @@ class PartyPolicy
     
     private function canAccess(User $user, Party $party): bool
     {
-        if ($user->can('party_sensitivity.all')) {
-            return true;
-        }
+        // Party sensitivity is disabled: every party of the branch is visible.
+        // To enable it again, remove the next line and uncomment the block.
+        return true;
 
-        $levels = [Sensitivity::LOW->value];
+        // if ($user->can('party_sensitivity.all')) {
+        //     return true;
+        // }
 
-        if ($user->can('party_sensitivity.medium')) {
-            $levels[] = Sensitivity::MEDIUM->value;
-        }
+        // $levels = [Sensitivity::LOW->value];
 
-        if ($user->can('party_sensitivity.high')) {
-            $levels[] = Sensitivity::HIGH->value;
-        }
+        // if ($user->can('party_sensitivity.medium')) {
+        //     $levels[] = Sensitivity::MEDIUM->value;
+        // }
 
-        return in_array($party->sensitivity, $levels, true);
+        // if ($user->can('party_sensitivity.high')) {
+        //     $levels[] = Sensitivity::HIGH->value;
+        // }
+
+        // return in_array($party->sensitivity, $levels, true);
 
     }
 

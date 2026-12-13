@@ -202,7 +202,7 @@
                 <tr>
                     <th width="4%">#</th>
                     <th width="8%">Code</th>
-                    <th width="10%">Sensitivity</th>
+                    {{-- <th width="10%">Sensitivity</th> --}}
                     <th width="9%">Type</th>
                     <th>Name</th>
                     <th width="12%">City</th>
@@ -218,7 +218,7 @@
                     <tr>
                         <td class="text-center">{{ $loop->iteration }}</td>
                         <td>{{ $row->code }}</td>
-                        <td>{{ $row->sensitivity }}</td>
+                        {{-- <td>{{ $row->sensitivity }}</td> --}}
                         <td>{{ $row->type }}</td>
                         <td>{{ $row->full_name }}</td>
                         <td>{{ $row->city->name ?? '' }}</td>
@@ -229,12 +229,12 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="10" class="text-center">No customer balances found.</td>
+                        <td colspan="9" class="text-center">No customer balances found.</td>
                     </tr>
                 @endforelse
 
                 <tr class="total">
-                    <td colspan="7">Total</td>
+                    <td colspan="6">Total</td>
                     <td class="amount">{{ number_format($totalDebit, 2) }}</td>
                     <td class="amount">{{ number_format($totalCredit, 2) }}</td>
                     <td class="amount">{{ number_format($totalBalance, 2) }}</td>

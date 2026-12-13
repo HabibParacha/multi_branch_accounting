@@ -84,10 +84,10 @@
     </style>
 </head>
 
-<body class="bg-dark-900 min-h-screen flex items-center justify-center bg-pattern relative overflow-hidden">
+<body class="bg-dark-900 min-h-screen flex items-center justify-center bg-pattern relative">
 
     <!-- Decorative background elements -->
-    <div class="absolute top-0 left-0 w-full h-full pointer-events-none">
+    <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
         <div class="absolute -top-40 -left-40 w-96 h-96 bg-gold-500/10 rounded-full blur-3xl"></div>
         <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-gold-500/10 rounded-full blur-3xl"></div>
     </div>
@@ -232,6 +232,32 @@
                             Log In
                         </button>
                     </form>
+
+                    {{-- Demo Accounts (only when DEMO_LOGIN=true) --}}
+                    @if ($demoUsers->isNotEmpty())
+                        <div class="mt-6 pt-6 border-t border-gray-700">
+                            <div class="flex items-center justify-between mb-3">
+                                <p class="text-sm font-medium text-gray-300">Demo Accounts</p>
+                                <p class="text-xs text-gray-400">Password: <span class="font-semibold text-gold-400">{{ $demoPassword }}</span></p>
+                            </div>
+
+                            <div class="space-y-2">
+                                @foreach ($demoUsers as $demoUser)
+                                    <button
+                                        type="button"
+                                        data-email="{{ $demoUser->email }}"
+                                        class="demo-login w-full flex items-center justify-between px-4 py-2.5 bg-dark-900/80 border border-gray-700 rounded-xl text-left hover:border-gold-500 focus:outline-none input-focus transition-all duration-200"
+                                    >
+                                        <span>
+                                            <span class="block text-sm font-medium text-white">{{ $demoUser->branch?->name ?? 'Super Admin' }}</span>
+                                            <span class="block text-xs text-gray-400">{{ $demoUser->email }}</span>
+                                        </span>
+                                        <span class="text-xs font-semibold text-gold-400">Log In</span>
+                                    </button>
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
                 </div>
             </div>
 
@@ -269,6 +295,17 @@
                 `;
             }
         });
+
+        @if ($demoUsers->isNotEmpty())
+        // Demo accounts: fill the form and log in
+        document.querySelectorAll('.demo-login').forEach(function (button) {
+            button.addEventListener('click', function () {
+                document.getElementById('email').value = button.dataset.email;
+                passwordInput.value = @json($demoPassword);
+                passwordInput.form.submit();
+            });
+        });
+        @endif
     </script>
 </body>
 </html>

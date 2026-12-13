@@ -31,7 +31,7 @@
 @elseif(auth()->user()->branch)
     {{-- Branch users: show their branch, no switching --}}
     <div class="d-inline-block">
-        <span class="btn header-item">
+        <span class="btn header-item d-flex align-items-center">
             <i class="mdi mdi-office-building me-1"></i>
             <span class="d-none d-xl-inline-block ms-1">{{ auth()->user()->branch->name }}</span>
         </span>

@@ -27,7 +27,7 @@ class RolePermissionSeeder extends Seeder
         $defaults = [
             UserRole::ADMIN->value => [
                 'parties.*',
-                'party_sensitivity.*',
+                // 'party_sensitivity.*',
                 'journal_entries.*',
                 'unapproved_journal_entries.*',
                 'accounting_reports.*',
@@ -37,14 +37,14 @@ class RolePermissionSeeder extends Seeder
             ],
             UserRole::MANAGER->value => [
                 'parties.*',
-                'party_sensitivity.medium',
+                // 'party_sensitivity.medium',
                 'journal_entries.view', 'journal_entries.create', 'journal_entries.update',
                 'unapproved_journal_entries.*',
                 'accounting_reports.*',
             ],
             UserRole::ACCOUNTANT->value => [
                 'parties.view', 'parties.create', 'parties.update',
-                'party_sensitivity.medium',
+                // 'party_sensitivity.medium',
                 'journal_entries.view', 'journal_entries.create', 'journal_entries.update',
                 'journal_entries.media_view', 'journal_entries.media_upload', 'journal_entries.media_delete',
                 'accounting_reports.*',

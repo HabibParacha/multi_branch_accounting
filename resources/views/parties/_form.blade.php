@@ -225,7 +225,7 @@
                     <x-is-active-switch :checked="old('is_active', $party->is_active)" />
                 </div>
 
-                <hr>
+                {{-- <hr>
 
                 <div>
                     <x-sensitivity-selector
@@ -237,7 +237,7 @@
                             {{ $message }}
                         </div>
                     @enderror
-                </div>
+                </div> --}}
 
             </div>
         </div>

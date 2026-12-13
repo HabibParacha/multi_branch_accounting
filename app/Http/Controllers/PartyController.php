@@ -37,9 +37,9 @@ class PartyController extends Controller
                 ->when($request->filled('city_id'), fn ($query) =>
                     $query->where('city_id', $request->city_id)
                 )
-                ->when($request->filled('sensitivity'), fn ($query) =>
-                    $query->where('sensitivity', $request->sensitivity)
-                )
+                // ->when($request->filled('sensitivity'), fn ($query) =>
+                //     $query->where('sensitivity', $request->sensitivity)
+                // )
                 ->when($request->filled('is_active'), fn ($query) =>
                     $query->where('is_active', $request->is_active)
                 )
@@ -54,20 +54,20 @@ class PartyController extends Controller
                             ? '<span class="badge bg-success">Active</span>'
                             : '<span class="badge bg-danger">Inactive</span>';
                     })
-                   ->editColumn('sensitivity', fn ($row) => Sensitivity::from($row->sensitivity)->badgeHtml())
+                    // ->editColumn('sensitivity', fn ($row) => Sensitivity::from($row->sensitivity)->badgeHtml())
                     ->addColumn('action', function ($row) {
                         return view('parties._actions', [
                             'id' => $row->id
                         ])->render();
                     })
-                    ->rawColumns(['action', 'is_active', 'sensitivity'])
+                    ->rawColumns(['action', 'is_active'])
                     ->make(true);
             }
 
             return view('parties.index', [
                 'title' => 'Party',
                 'cities' => City::query()->active()->get(),
-                'sensitivities' => Sensitivity::cases(),
+                // 'sensitivities' => Sensitivity::cases(),
             ]);
         } catch (\Exception $e) {
             return response()->json([
@@ -84,7 +84,7 @@ class PartyController extends Controller
     {
         $party = new Party();
         $party->is_active = true;
-        $party->sensitivity = 'medium';
+        // $party->sensitivity = 'medium';
 
         $cities = City::query()->active()->get();
         return view('parties.create', [
@@ -229,7 +229,7 @@ class PartyController extends Controller
             'type' => $type,
             'debit' => $type == 'debit' ? $amount : 0,
             'credit' => $type == 'credit' ? $amount : 0,
-            'sensitivity' => $party->sensitivity,
+            // 'sensitivity' => $party->sensitivity,
             'is_approved' => $canAutoApprove,
             'approved_by' => $canAutoApprove ? auth()->id() : null,
             'branch_id' => $party->branch_id,

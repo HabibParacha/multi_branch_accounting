@@ -25,17 +25,17 @@ class SuperAdminDashboardController extends Controller
         $totalTodayEntriesCount                    = JournalEntry::whereDate('date', $today)->count();
         $totalTodayUnapprovedEntries               = $this->getUnapprovedEntriesCount($today);
         $totalTodayBalanceIncludingSensitiveParties = $this->getBalance($today);
-        $totalTodayBalanceExcludingSensitiveParties = $this->getBalance(date: $today, excludeSensitive: true);
+        // $totalTodayBalanceExcludingSensitiveParties = $this->getBalance(date: $today, excludeSensitive: true);
 
         // Total
         $totalEntriesCount                    = JournalEntry::count();
         $totalUnapprovedEntries               = $this->getUnapprovedEntriesCount();
         $totalBalanceIncludingSensitiveParties = $this->getBalance();
-        $totalBalanceExcludingSensitiveParties = $this->getBalance(excludeSensitive: true);
+        // $totalBalanceExcludingSensitiveParties = $this->getBalance(excludeSensitive: true);
 
         // Derived values for charts
         $totalApprovedEntries = max(0, $totalEntriesCount - $totalUnapprovedEntries);
-        $sensitiveBalanceDiff = $totalBalanceIncludingSensitiveParties - $totalBalanceExcludingSensitiveParties;
+        // $sensitiveBalanceDiff = $totalBalanceIncludingSensitiveParties - $totalBalanceExcludingSensitiveParties;
 
         // Tables / Charts data
         $recentEntries   = $this->getRecentEntries(6);
@@ -67,16 +67,16 @@ class SuperAdminDashboardController extends Controller
             'totalTodayEntriesCount',
             'totalTodayUnapprovedEntries',
             'totalTodayBalanceIncludingSensitiveParties',
-            'totalTodayBalanceExcludingSensitiveParties',
+            // 'totalTodayBalanceExcludingSensitiveParties',
 
             'totalEntriesCount',
             'totalUnapprovedEntries',
             'totalBalanceIncludingSensitiveParties',
-            'totalBalanceExcludingSensitiveParties',
+            // 'totalBalanceExcludingSensitiveParties',
 
             // Chart helpers
             'totalApprovedEntries',
-            'sensitiveBalanceDiff',
+            // 'sensitiveBalanceDiff',
 
             'recentEntries',
             'balanceHistories',

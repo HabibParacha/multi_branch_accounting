@@ -3,7 +3,7 @@
 @section('content')
 
 @php
-    $sensitivity = \App\Enums\Sensitivity::tryFrom($party->sensitivity);
+    // $sensitivity = \App\Enums\Sensitivity::tryFrom($party->sensitivity);
 
     $display = function ($value) {
         return filled($value) ? $value : '-';
@@ -47,11 +47,11 @@
                             <span class="badge bg-danger">Inactive</span>
                         @endif
 
-                        @if ($sensitivity)
+                        {{-- @if ($sensitivity)
                             <span class="badge {{ $sensitivity->badge() }}">
                                 {{ $sensitivity->label() }}
                             </span>
-                        @endif
+                        @endif --}}
                     </div>
                 </div>
             </div>

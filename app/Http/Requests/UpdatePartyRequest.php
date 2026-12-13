@@ -39,7 +39,7 @@ class UpdatePartyRequest extends FormRequest
             'opening_balance'      => ['required', 'numeric', 'min:0'],
             'opening_balance_type' => 'required_with:opening_balance|in:debit,credit',
             'notes'                => ['nullable', 'string'],
-            'sensitivity'          => ['required', 'string', 'max:20'],
+            // 'sensitivity'          => ['required', 'string', 'max:20'],
             'is_active'            => ['required', 'boolean'],
             // branch_id is never taken from the request - a party keeps its branch
         ];

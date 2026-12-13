@@ -20,9 +20,10 @@ class PermissionSeeder extends Seeder
             'parties' => [
                 'view', 'create', 'update', 'delete',
             ],
-            'party_sensitivity' => [
-                'high', 'medium', 'all',
-            ],
+            // Party sensitivity is disabled
+            // 'party_sensitivity' => [
+            //     'high', 'medium', 'all',
+            // ],
 
             // Accounting
             'journal_entries' => [

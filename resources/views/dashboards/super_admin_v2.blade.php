@@ -401,10 +401,11 @@
                 <div class="card-body">
                     <div class="d-flex align-items-center">
                         <div class="flex-grow-1">
-                            <p class="text-muted fw-medium mb-2">Today's Balance (All)</p>
+                            <p class="text-muted fw-medium mb-2">Today's Balance</p>
                             <h4 class="mb-1 fw-semibold">
                                 {{ number_format($totalTodayBalanceIncludingSensitiveParties, 2) }}</h4>
-                            <span class="text-muted font-size-12">Including all sensitivity levels</span>
+                            {{-- <span class="text-muted font-size-12">Including all sensitivity levels</span> --}}
+                            <span class="text-muted font-size-12">All parties</span>
                         </div>
                         <div class="stat-icon success">
                             <i class="bx bx-wallet"></i>
@@ -415,7 +416,7 @@
         </div>
 
         {{-- Today's Balance (Public) --}}
-        <div class="col-xl-3 col-md-6">
+        {{-- <div class="col-xl-3 col-md-6">
             <div class="card dashboard-stat">
                 <div class="card-body">
                     <div class="d-flex align-items-center">
@@ -431,7 +432,7 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </div> --}}
 
         {{-- Total Entries --}}
         <div class="col-xl-3 col-md-6">
@@ -475,10 +476,11 @@
                 <div class="card-body">
                     <div class="d-flex align-items-center">
                         <div class="flex-grow-1">
-                            <p class="text-muted fw-medium mb-2">Total Balance (All)</p>
+                            <p class="text-muted fw-medium mb-2">Total Balance</p>
                             <h4 class="mb-1 fw-semibold">{{ number_format($totalBalanceIncludingSensitiveParties, 2) }}
                             </h4>
-                            <span class="text-muted font-size-12">Including all sensitivity levels</span>
+                            {{-- <span class="text-muted font-size-12">Including all sensitivity levels</span> --}}
+                            <span class="text-muted font-size-12">All parties</span>
                         </div>
                         <div class="stat-icon success">
                             <i class="bx bx-wallet"></i>
@@ -489,7 +491,7 @@
         </div>
 
         {{-- Total Balance (Public) --}}
-        <div class="col-xl-3 col-md-6">
+        {{-- <div class="col-xl-3 col-md-6">
             <div class="card dashboard-stat">
                 <div class="card-body">
                     <div class="d-flex align-items-center">
@@ -505,7 +507,7 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </div> --}}
     </div>
 
     {{-- ===================== CHARTS ROW ===================== --}}
@@ -533,7 +535,7 @@
         </div>
 
         {{-- Doughnut: Sensitive vs Public Balance --}}
-        <div class="col-xl-4 col-lg-6">
+        {{-- <div class="col-xl-4 col-lg-6">
             <div class="card section-card h-100">
                 <div class="card-body">
                     <h5 class="card-title mb-3">Balance Exposure</h5>
@@ -553,10 +555,10 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </div> --}}
 
-        {{-- Bar: Balance History (last 6 days) --}}
-        <div class="col-xl-4">
+        {{-- Bar: Balance History (last 6 days) - only col-xl-4 when Balance Exposure is shown --}}
+        <div class="col-xl-8 col-lg-6">
             <div class="card section-card h-100">
                 <div class="card-body">
                     <h5 class="card-title mb-3">Balance Trend (6 Days)</h5>
@@ -813,7 +815,7 @@
                 }
             });
 
-            // ---------- 2. Balance Exposure (Doughnut) ----------
+            {{-- // ---------- 2. Balance Exposure (Doughnut) ----------
             new Chart(document.getElementById('balanceExposureChart'), {
                 type: 'doughnut',
                 data: {
@@ -844,7 +846,7 @@
                         }
                     }
                 }
-            });
+            }); --}}
 
             // ---------- 3. Balance Trend (Bar) ----------
             const historyLabels = @json(collect($balanceHistories)->pluck('date'));

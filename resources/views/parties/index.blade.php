@@ -31,7 +31,7 @@
                         </select>
                     </div>
 
-                    <div style="min-width: 200px;">
+                    {{-- <div style="min-width: 200px;">
                         <label for="sensitivity" class="form-label mb-1">Sensitivity</label>
                         <select id="sensitivity" class="form-select filter-select">
                             <option value="">All</option>
@@ -40,7 +40,7 @@
                                 </option>
                             @endforeach
                         </select>
-                    </div>
+                    </div> --}}
 
                     <div style="min-width: 200px;">
                         <label for="is_active" class="form-label mb-1">Status</label>
@@ -76,7 +76,7 @@
                                     <th>City</th>
                                     <th>Company</th>
                                     <th>Whatshapp</th>
-                                    <th>Sensitivity</th>
+                                    {{-- <th>Sensitivity</th> --}}
                                     @if (auth()->user()->isAllBranchesMode())
                                         <th>Branch</th>
                                     @endif
@@ -166,7 +166,7 @@
                         url: "{{ route('parties.index') }}",
                         data: function(d) {
                             d.city_id = $('#city_id').val();
-                            d.sensitivity = $('#sensitivity').val();
+                            // d.sensitivity = $('#sensitivity').val();
                             d.is_active = $('#is_active').val();
                         }
                     },
@@ -194,10 +194,10 @@
                             data: 'whatsapp',
                             name: 'whatsapp'
                         },
-                        {
-                            data: 'sensitivity',
-                            name: 'sensitivity'
-                        },
+                        // {
+                        //     data: 'sensitivity',
+                        //     name: 'sensitivity'
+                        // },
                         @if (auth()->user()->isAllBranchesMode())
                             {
                                 data: 'branch_name',

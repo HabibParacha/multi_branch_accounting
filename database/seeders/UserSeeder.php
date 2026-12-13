@@ -54,15 +54,15 @@ class UserSeeder extends Seeder
             );
             $admin->assignRole(UserRole::ADMIN);
 
-            $accountant = User::firstOrCreate(
-                ['email' => "accountant{$suffix}@tijaraterp.com"],
-                [
-                    'name' => trim("Accountant {$suffix}"),
-                    'password' => Hash::make('12345678'),
-                    'branch_id' => $branchId,
-                ]
-            );
-            $accountant->assignRole(UserRole::ACCOUNTANT);
+            // $accountant = User::firstOrCreate(
+            //     ['email' => "accountant{$suffix}@tijaraterp.com"],
+            //     [
+            //         'name' => trim("Accountant {$suffix}"),
+            //         'password' => Hash::make('12345678'),
+            //         'branch_id' => $branchId,
+            //     ]
+            // );
+            // $accountant->assignRole(UserRole::ACCOUNTANT);
         }
     }
 }

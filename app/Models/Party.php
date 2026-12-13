@@ -62,24 +62,28 @@ class Party extends Model
 
     public function scopeVisibleTo($query, $user)
     {
-        // Show all
-        if ($user->can('party_sensitivity.all')) {
-            return $query;
-        }
+        // Party sensitivity is disabled: every party of the branch is visible.
+        // To enable it again, remove the next line and uncomment the block.
+        return $query;
 
-        $levels = [];
+        // // Show all
+        // if ($user->can('party_sensitivity.all')) {
+        //     return $query;
+        // }
 
-        $levels[] = Sensitivity::LOW->value;
+        // $levels = [];
 
-        if ($user->can('party_sensitivity.high')) {
-            $levels[] = Sensitivity::HIGH->value;
-        }
+        // $levels[] = Sensitivity::LOW->value;
 
-        if ($user->can('party_sensitivity.medium')) {
-            $levels[] = Sensitivity::MEDIUM->value;
-        }
+        // if ($user->can('party_sensitivity.high')) {
+        //     $levels[] = Sensitivity::HIGH->value;
+        // }
 
-        return $query->whereIn('sensitivity', $levels);
+        // if ($user->can('party_sensitivity.medium')) {
+        //     $levels[] = Sensitivity::MEDIUM->value;
+        // }
+
+        // return $query->whereIn('sensitivity', $levels);
         
     }
 

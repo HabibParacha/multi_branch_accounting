@@ -2,7 +2,10 @@
     <div class="navbar-header">
         <!-- LEFT SIDE (logo + menu + quick buttons) -->
         <div class="d-flex">
-            <!-- LOGO -->
+            <!-- LOGO: branch name for branch users, "Super Admin" for super admin -->
+            @php
+                $brandName = auth()->user()->isSuperAdmin() ? 'Super Admin' : auth()->user()->currentBranchName();
+            @endphp
             <div class="navbar-brand-box">
                 <a href="{{ route('dashboard') }}" class="logo logo-dark">
                     <span class="logo-sm">
@@ -12,7 +15,7 @@
                     <span class="logo-lg">
                         {{-- <img src="{{ asset('assets/images/logo-dark.png') }}" alt="" height="17"> --}}
                         {{-- <img src="{{ asset('images/logo.png') }}" alt="" height="60"> --}}
-                        <img src="{{ asset('images/logo.png') }}" alt="" height="100">
+                        <span class="brand-name" title="{{ $brandName }}">{{ $brandName }}</span>
                     </span>
                 </a>
 
@@ -22,7 +25,7 @@
                     </span>
                     <span class="logo-lg">
                         {{-- <img src="{{ asset('images/logo.png') }}" alt="" height="60"> --}}
-                        <img src="{{ asset('images/logo.png') }}" alt="" height="60">
+                        <span class="brand-name" title="{{ $brandName }}">{{ $brandName }}</span>
                     </span>
                 </a>
             </div>

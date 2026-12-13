@@ -89,13 +89,14 @@ class PartyBalanceController extends Controller
             $dir = $request->dt_sort_dir;
 
             // Whitelist of columns based on DataTables index
+            // (add 1 to every index after 'code' when the Sensitivity column is shown again)
             $columnsMap = [
                 0 => 'code',
-                2 => 'full_name',
-                3 => 'city_name',
-                5 => 'total_credit',
-                6 => 'total_debit',
-                7 => 'balance',
+                1 => 'full_name',
+                2 => 'city_name',
+                4 => 'total_credit',
+                5 => 'total_debit',
+                6 => 'balance',
             ];
 
             if (array_key_exists($colIndex, $columnsMap)) {

@@ -614,6 +614,20 @@ describe('Branch UI', function () {
             ->assertSee($this->branch1->name);
     });
 
+    it('shows the branch name or Super Admin in the logo box', function () {
+        $this->actingAs(makeBranchUser(UserRole::ADMIN, $this->branch1))
+            ->get('/dashboard')
+            ->assertOk()
+            ->assertSee('<span class="brand-name" title="' . e($this->branch1->name) . '">', false);
+
+        // Stays "Super Admin" even when a branch is picked in the switcher
+        $this->actingAs(makeBranchUser(UserRole::SUPER_ADMIN))
+            ->withSession(['current_branch_id' => $this->branch2->id])
+            ->get('/dashboard')
+            ->assertOk()
+            ->assertSee('<span class="brand-name" title="Super Admin">', false);
+    });
+
     it('returns branch names in the list data', function () {
         $response = $this->actingAs(makeBranchUser(UserRole::SUPER_ADMIN))
             ->getJson('/parties', ['X-Requested-With' => 'XMLHttpRequest'])

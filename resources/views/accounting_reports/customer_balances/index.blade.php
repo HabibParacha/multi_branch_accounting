@@ -85,7 +85,7 @@
                             <tr>
                                 <th>#</th>
                                 <th>Code</th>
-                                <th>Sensitivity</th>
+                                {{-- <th>Sensitivity</th> --}}
                                 <th>Type</th>
                                 <th>Name</th>
                                 <th>City</th>
@@ -102,7 +102,7 @@
                                     <td>{{ $loop->iteration }}</td>
                                     <td>{{ $row->code }}</td>
                                     <td>{{ $row->type }}</td>
-                                    <td>{{ $row->sensitivity }}</td>
+                                    {{-- <td>{{ $row->sensitivity }}</td> --}}
                                     <td>{{ $row->full_name }}</td>
                                     <td>{{ $row->city->name ?? '' }}</td>
                                     <td>{{ $row->phone . ' ' . $row->whatsapp }}</td>
@@ -130,7 +130,7 @@
                     paging: false,
                     info: false,
                     columnDefs: [{
-                            targets: [5,9], // Debit and Credit columns
+                            targets: [4,8], // City and Balance columns ([5,9] with the Sensitivity column)
                             orderable: true
                         },
                         {

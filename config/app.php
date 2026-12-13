@@ -43,6 +43,19 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Demo Login
+    |--------------------------------------------------------------------------
+    |
+    | When enabled, the login page lists the demo accounts with their password
+    | (super admin and one admin per branch). Only for demos - anyone who can
+    | open the login page gets in. Keep it off on a server with real data.
+    |
+    */
+
+    'demo_login' => (bool) env('DEMO_LOGIN', false),
+
+    /*
+    |--------------------------------------------------------------------------
     | Application URL
     |--------------------------------------------------------------------------
     |

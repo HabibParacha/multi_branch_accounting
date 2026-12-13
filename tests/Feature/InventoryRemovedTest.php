@@ -107,7 +107,7 @@ describe('Dashboard without inventory', function () {
             ->get('/dashboard')
             ->assertOk()
             ->assertViewIs('dashboards.super_admin_v2')
-            ->assertSee('Total Balance (Public)')
+            ->assertSee('Total Balance')
             ->assertSee('Balance Trend (6 Days)')
             ->assertDontSee('Current Month Stock In')
             ->assertDontSee('Current Month Stock Out')
