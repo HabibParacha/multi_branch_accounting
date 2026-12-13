@@ -49,29 +49,6 @@
                     </li>
                 @endcan
 
-                @can('purchases.view')
-                    <li>
-                        <a href="{{ route('purchases.index') }}" class="waves-effect">
-                            <i class="mdi mdi-truck-outline"></i>
-                            <span key="t-purchases">
-                                {{ __('messages.purchases') }}
-                            </span>
-                        </a>
-                    </li>
-                @endcan
-
-
-                @can('invoices.view')
-                    <li>
-                        <a href="{{ route('invoices.index') }}" class="waves-effect">
-                            <i class="mdi mdi-truck-outline"></i>
-                            <span key="t-invoices">
-                                {{ __('messages.invoices') }}
-                            </span>
-                        </a>
-                    </li>
-                @endcan
-
                 {{-- ================= ACCOUNTING REPORTS ================= --}}
                 @canany(['accounting_reports.day_book', 'accounting_reports.party_balance',
                     'accounting_reports.party_ledger'])
@@ -100,15 +77,6 @@
                             <a href="{{ route('accounting-reports.party-ledger.index') }}" class="waves-effect">
                                 <i class="mdi mdi-book-account-outline"></i>
                                 <span key="t-party-ledger">{{ __('messages.party_ledger') }}</span>
-                            </a>
-                        </li>
-                    @endcan
-
-                    @can('reports.inventory')
-                        <li>
-                            <a href="{{ route('reports.lot-inventory') }}" class="waves-effect">
-                                <i class="mdi mdi-archive-outline"></i>
-                                <span key="t-inventory">{{ __('messages.inventory') }}</span>
                             </a>
                         </li>
                     @endcan
@@ -166,25 +134,6 @@
                         </a>
                     </li>
                 @endcan
-
-                {{-- Markas --}}
-                @can('markas.view')
-                    <li>
-                        <a href="{{ route('markas.index') }}" class="waves-effect">
-                            <i class="mdi mdi-account-tie-voice"></i>
-                            <span>{{ __('messages.markas') }}</span>
-                        </a>
-                    </li>
-                @endcan
-                {{-- 
-                @can('statuses.view')
-                    <li>
-                        <a href="{{ route('statuses.index') }}" class="waves-effect">
-                            <i class="mdi mdi-account-tie-voice"></i>
-                            <span>{{ __('messages.statuses') }}</span>
-                        </a>
-                    </li>
-                @endcan --}}
 
             </ul>
 

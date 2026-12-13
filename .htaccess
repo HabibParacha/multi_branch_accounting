@@ -1,0 +1,7 @@
+# The project folder sits inside the web root (XAMPP htdocs), so without this file
+# .env, backups and logs can be opened by URL. Only public/ may be reached.
+# public/ keeps its own rules in public/.htaccess.
+Options -Indexes
+
+RewriteEngine On
+RewriteRule !^public(/|$) - [F,L]

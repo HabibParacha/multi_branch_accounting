@@ -506,59 +506,6 @@
                 </div>
             </div>
         </div>
-        {{-- Current Month Stock In --}}
-        <div class="col-xl-3 col-md-6">
-            <div class="card dashboard-stat">
-                <div class="card-body">
-                    <div class="d-flex align-items-center">
-                        <div class="flex-grow-1">
-                            <p class="text-muted fw-medium mb-2">Current Month Stock In</p>
-                            <h4 class="mb-1 fw-semibold">{{ number_format($currentMonthStockIn) }}</h4>
-                            <span class="text-muted font-size-12">Total purchased qty</span>
-                        </div>
-                        <div class="stat-icon success">
-                            <i class="bx bx-download"></i>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        {{-- Current Month Stock Out --}}
-        <div class="col-xl-3 col-md-6">
-            <div class="card dashboard-stat">
-                <div class="card-body">
-                    <div class="d-flex align-items-center">
-                        <div class="flex-grow-1">
-                            <p class="text-muted fw-medium mb-2">Current Month Stock Out</p>
-                            <h4 class="mb-1 fw-semibold">{{ number_format($currentMonthStockOut) }}</h4>
-                            <span class="text-muted font-size-12">Total sold qty</span>
-                        </div>
-                        <div class="stat-icon warning">
-                            <i class="bx bx-upload"></i>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        {{-- Available Stock --}}
-        <div class="col-xl-3 col-md-6">
-            <div class="card dashboard-stat">
-                <div class="card-body">
-                    <div class="d-flex align-items-center">
-                        <div class="flex-grow-1">
-                            <p class="text-muted fw-medium mb-2">Available Stock</p>
-                            <h4 class="mb-1 fw-semibold">{{ number_format($availableStock) }}</h4>
-                            <span class="text-muted font-size-12">Overall balance qty</span>
-                        </div>
-                        <div class="stat-icon primary">
-                            <i class="bx bx-box"></i>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
     </div>
 
     {{-- ===================== CHARTS ROW ===================== --}}

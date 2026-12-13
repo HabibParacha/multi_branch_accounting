@@ -7,29 +7,21 @@ use App\Http\Controllers\AccountingReports\PartyBalanceController;
 use App\Http\Controllers\AccountingReports\PartyLedgerController;
 use App\Http\Controllers\AccountingReports\SupplierBalanceController;
 use App\Http\Controllers\AccountingReports\SupplierLedgerController;
-use App\Http\Controllers\Reports\LotInventoryController;
 use App\Http\Controllers\BranchController;
-use App\Http\Controllers\InvoiceController;
-use App\Http\Controllers\InvoiceDetailController;
 use App\Http\Controllers\BranchSwitcherController;
 use App\Http\Controllers\CityController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\DemoRequestController;
 use App\Http\Controllers\DocumentShareController;
 use App\Http\Controllers\JournalEntryController;
-use App\Http\Controllers\MarkaController;
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\PartyController;
 use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\PurchaseController;
-use App\Http\Controllers\PurchaseDetailController;
-use App\Http\Controllers\PurchaseTimelineController;
 use App\Http\Controllers\RolePermissionController;
 use App\Http\Controllers\SuperAdminDashboardController;
 use App\Http\Controllers\TestController;
 use App\Http\Controllers\UnapprovedJournalEntryController;
 use App\Http\Controllers\UserController;
-use App\Http\Controllers\StatusController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -116,38 +108,6 @@ Route::middleware('auth')->group(function () {
     
     Route::get('accounting-reports/day-book',[DayBookController::class,'index'])->name('accounting-reports.day-book.index');
     Route::get('accounting-reports/day-book/pdf',[DayBookController::class,'pdf'])->name('accounting-reports.day-book.pdf');
-
-
-
-    //-----------------------------------------------
-    //Inventroy
-
-    Route::resource('statuses', StatusController::class);
-    Route::resource('markas', MarkaController::class);
-    Route::resource('purchases', PurchaseController::class);
-    Route::resource('purchase-details', PurchaseDetailController::class);
-    Route::resource('purchase-timelines', PurchaseTimelineController::class);
-
-    Route::resource('invoices', InvoiceController::class);
-    Route::resource('invoice-details', InvoiceDetailController::class);
-
-    // Reports
-    Route::get('reports/lot-inventory', LotInventoryController::class)->name('reports.lot-inventory');
-    
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 });
 Route::get('party-ledger/download-via-link',[PartyLedgerController::class, 'downloadVialink'])

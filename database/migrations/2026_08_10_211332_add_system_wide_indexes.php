@@ -26,36 +26,6 @@ return new class extends Migration
             $table->index(['type', 'date']);
             $table->index(['party_id', 'date']);
         });
-
-        Schema::table('markas', function (Blueprint $table) {
-            $table->index('start_date');
-            $table->index('end_date');
-            $table->index('is_active');
-            $table->index(['start_date', 'end_date']);
-        });
-
-        Schema::table('statuses', function (Blueprint $table) {
-            $table->index(['type', 'is_active']);
-        });
-
-        Schema::table('purchases', function (Blueprint $table) {
-            $table->index('purchase_date');
-        });
-
-        Schema::table('purchase_details', function (Blueprint $table) {
-            $table->index('lot_no');
-            $table->index('garden_name');
-            $table->index('balance_qty');
-        });
-
-        Schema::table('invoices', function (Blueprint $table) {
-            $table->index('invoice_date');
-            $table->index('due_date');
-        });
-
-        Schema::table('purchase_timelines', function (Blueprint $table) {
-            $table->index('date');
-        });
     }
 
     /**
@@ -83,36 +53,6 @@ return new class extends Migration
             
             // Re-establish the foreign key constraint
             $table->foreign('party_id')->references('id')->on('parties');
-        });
-
-        Schema::table('markas', function (Blueprint $table) {
-            $table->dropIndex(['start_date']);
-            $table->dropIndex(['end_date']);
-            $table->dropIndex(['is_active']);
-            $table->dropIndex(['start_date', 'end_date']);
-        });
-
-        Schema::table('statuses', function (Blueprint $table) {
-            $table->dropIndex(['type', 'is_active']);
-        });
-
-        Schema::table('purchases', function (Blueprint $table) {
-            $table->dropIndex(['purchase_date']);
-        });
-
-        Schema::table('purchase_details', function (Blueprint $table) {
-            $table->dropIndex(['lot_no']);
-            $table->dropIndex(['garden_name']);
-            $table->dropIndex(['balance_qty']);
-        });
-
-        Schema::table('invoices', function (Blueprint $table) {
-            $table->dropIndex(['invoice_date']);
-            $table->dropIndex(['due_date']);
-        });
-
-        Schema::table('purchase_timelines', function (Blueprint $table) {
-            $table->dropIndex(['date']);
         });
     }
 };

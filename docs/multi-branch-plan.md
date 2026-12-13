@@ -1,5 +1,8 @@
 # Multi-Branch Implementation Plan — Accounting Module
 
+> **Note (2026-12-13):** the inventory module was removed from the app after this plan was finished.
+> The inventory parts below are kept as history only.
+
 Branch: `multi-branch-seprate` · Updated: 2026-12-13 · Status: **Phase 0 done (`ee136a6`), Phase 1 done (`4394800`), Phase 2 done (`50ef877`), Phase 3 done (`2b5b78e`), Phase 4 done (`d90427b`), Phase 5 done (`9db036a`), Phase 6 checklist ready** — see `docs/multi-branch-deploy.md`
 
 Goal: one installation, one database, many branches. A **super-admin** sees and manages every

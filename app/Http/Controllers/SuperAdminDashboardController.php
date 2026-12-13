@@ -33,17 +33,6 @@ class SuperAdminDashboardController extends Controller
         $totalBalanceIncludingSensitiveParties = $this->getBalance();
         $totalBalanceExcludingSensitiveParties = $this->getBalance(excludeSensitive: true);
 
-        // Purchases Metrics
-        $currentMonthStockIn = \App\Models\Purchase::whereMonth('purchase_date', $today->month)
-                                ->whereYear('purchase_date', $today->year)
-                                ->sum('total_purchased_qty');
-                                
-        $currentMonthStockOut = \App\Models\Purchase::whereMonth('purchase_date', $today->month)
-                                ->whereYear('purchase_date', $today->year)
-                                ->sum('total_sold_qty');
-                                
-        $availableStock = \App\Models\Purchase::sum('total_balance_qty');
-
         // Derived values for charts
         $totalApprovedEntries = max(0, $totalEntriesCount - $totalUnapprovedEntries);
         $sensitiveBalanceDiff = $totalBalanceIncludingSensitiveParties - $totalBalanceExcludingSensitiveParties;
@@ -84,10 +73,6 @@ class SuperAdminDashboardController extends Controller
             'totalUnapprovedEntries',
             'totalBalanceIncludingSensitiveParties',
             'totalBalanceExcludingSensitiveParties',
-
-            'currentMonthStockIn',
-            'currentMonthStockOut',
-            'availableStock',
 
             // Chart helpers
             'totalApprovedEntries',

@@ -41,26 +41,11 @@ class PermissionSeeder extends Seeder
                 'customer_ledger', 'supplier_ledger',
             ],
 
-            // Purchases & Sales
-            'purchases' => [
-                'view', 'create', 'update', 'delete',
-                'media_view', 'media_upload', 'media_delete',
-            ],
-            'invoices' => [
-                'view', 'create', 'update', 'delete',
-            ],
-
             // Master Data
             'cities' => [
                 'view', 'create', 'update', 'delete',
             ],
             'branches' => [
-                'view', 'create', 'update', 'delete',
-            ],
-            'markas' => [
-                'view', 'create', 'update', 'delete',
-            ],
-            'statuses' => [
                 'view', 'create', 'update', 'delete',
             ],
 

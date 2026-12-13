@@ -11,11 +11,6 @@ return [
     'journal_entries' => 'Journal Entries',
     'unapproved_entries' => 'Unapproved Entries',
 
-    //Inventory
-    'inventory' => 'Inventory',
-    'purchases' => 'Purchases',
-    'invoices' => 'Invoices',
-
     // Accounting
     'accounting' => 'Accounting',
     'day_book' => 'Day Book',
@@ -28,7 +23,6 @@ return [
 
     // Reports
     'reports' => 'Reports',
-    'inventory' => 'Inventory',
     // Settings
     'settings' => 'Settings',
     'role_permissions' => 'Role & Permissions',
@@ -36,6 +30,5 @@ return [
     'cities' => 'Cities',
     'branches' => 'Branches',
     'company' => 'Company',
-    'markas' => 'Markas',
 
 ];

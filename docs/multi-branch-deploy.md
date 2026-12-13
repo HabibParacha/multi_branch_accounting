@@ -2,27 +2,30 @@
 
 Branch: `multi-branch-seprate` · Written: 2026-12-13 · Plan: `docs/multi-branch-plan.md` (Phase 6)
 
-This deploy changes **data** (one backfill migration) and **permissions**. It does not drop or
-rename any column. Run every step on the server from the project folder.
+This deploy changes **data** (one backfill migration) and **permissions**, and it **drops the
+inventory tables**. It does not drop or rename any column of the accounting tables. Run every step
+on the server from the project folder.
 
-> ⚠ The `multi-branch-seprate` branch also carries the inventory work (markas, purchases,
-> statuses, invoices — 7 `create_*` migrations plus `add_system_wide_indexes`, all from 2026-08)
-> that is **not on `main`**. If production is
-> running `main`, `php artisan migrate` will create those tables too. Check `php artisan
-> migrate:status` on the server first (step 2) and make sure the list of *Pending* migrations is
-> what you expect.
+> ⚠ The inventory module was removed. The `2026_12_13_000002_drop_inventory_tables` migration
+> **permanently deletes** the tables `invoice_details`, `invoices`, `purchase_timelines`,
+> `purchase_details`, `purchases`, `statuses` and `markas`, the purchase attachment rows in `media`
+> and the inventory permissions. Its `down()` restores nothing, so **a full database backup is
+> required** before `php artisan migrate`. Never run it on a database that another project still
+> uses for inventory. Uploaded purchase files stay in storage.
 
 ## 1. Before you start
 
 - [ ] Pick a quiet time — nobody should be posting entries during the deploy.
 - [ ] **Full database backup** (phpMyAdmin → Export → SQL, or `mysqldump`). Keep it until the
-      new version has run for a few days. The backfill has no `down()`; the backup is the rollback.
+      new version has run for a few days. The backfill and `drop_inventory_tables` have no
+      `down()`; the backup is the rollback.
 - [ ] Backup of the current code folder (or note the deployed commit).
 
 ## 2. Check the current state (read only)
 
 ```bash
 php artisan migrate:status        # expect: 2026_12_13_000001_backfill_branch_id_on_accounting_tables = Pending
+                                  #         2026_12_13_000002_drop_inventory_tables = Pending
 php artisan branches:check        # read only; exit code 1 means at least one FIX row
 ```
 
@@ -93,5 +96,6 @@ Then in the browser:
 ## 6. Rollback
 
 1. Put the previous code back.
-2. Restore the database backup from step 1 (the backfill cannot be undone by `migrate:rollback`).
+2. Restore the database backup from step 1 (the backfill and the dropped inventory tables cannot
+   be undone by `migrate:rollback`).
 3. `php artisan permission:cache-reset && php artisan optimize:clear`.

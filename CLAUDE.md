@@ -9,7 +9,7 @@ were not part of the task.
 
 ## 1. What this project is
 
-**Tijarat ERP** (repo folder `shafaat_erp`) — a Laravel 11 accounting + tea-trading inventory ERP.
+**Tijarat ERP** (repo folder `multi-branch-accounitng`) — a Laravel 11 multi-branch accounting ERP.
 
 - **Accounting**: a party-ledger style debit/credit system. Every `journal_entries` row is
   *one side only* — `type` is `debit` or `credit`, and only the matching amount column is non-zero.
@@ -23,19 +23,17 @@ were not part of the task.
   `journal_entries.auto_approve_entries`; approvers use the *Unapproved Entries* screen.
 - **Sensitivity**: parties are `low | medium | high` (`App\Enums\Sensitivity`). Visibility is
   controlled by permissions `party_sensitivity.medium|high|all` through the `visibleTo($user)`
-  scope (Party, JournalEntry, Invoice) and `PartyPolicy` / `JournalEntryPolicy`.
-- **Inventory (tea lots)**: `Marka` (mark/brand) → `Purchase` (header) → `PurchaseDetail` (lots:
-  qty, weight, rate, `sold_qty`, `balance_qty`) → sold through `Invoice` → `InvoiceDetail`.
-  `InvoiceService` deducts/restores lot stock with `lockForUpdate()` inside transactions.
-  `PurchaseTimeline` = status history notes for a purchase.
-- **Multi-branch**: work in progress on git branch `multi-branch-seprate`, **accounting part only**
-  (Branch, User, Party, JournalEntry). See **section 7** and `docs/multi-branch-plan.md`.
+  scope (Party, JournalEntry) and `PartyPolicy` / `JournalEntryPolicy`.
+- **No inventory**: the tea-lot inventory module (purchases, invoices, markas, statuses) was removed
+  on 2026-12-13. The `drop_inventory_tables` migration drops its tables on older databases.
+- **Multi-branch**: covers Branch, User, Party and JournalEntry. See **section 7** and
+  `docs/multi-branch-plan.md`.
 
 ## 2. Stack
 
 | Layer | What |
 |---|---|
-| Backend | PHP 8.2, Laravel 11.36, MySQL (XAMPP, db `shafaat_erp`) |
+| Backend | PHP 8.2, Laravel 11.36, MySQL (XAMPP, db `multi_branch_accounting`) |
 | Auth / roles | Laravel Breeze (session auth), `spatie/laravel-permission` v6 (teams **off**) |
 | UI | Blade + jQuery + Bootstrap 5 **Skote** admin theme (static assets in `public/assets`), Boxicons (`bx`) + MDI (`mdi`) icons, toastr, select2 |
 | Tables | `yajra/laravel-datatables` server-side (`if ($request->ajax())` in `index()`) |
@@ -57,15 +55,15 @@ php artisan serve                      # or Apache via XAMPP
 php artisan migrate                    # NEVER migrate:fresh against the real DB
 php artisan migrate:fresh --seed       # local throwaway DB only
 php artisan test                       # Pest, sqlite in-memory
-php artisan test --filter=InvoiceFlow  # single file/group
+php artisan test --filter=MultiBranch  # single file/group
 php artisan permission:cache-reset     # after changing roles/permissions
 php artisan branches:check             # read-only multi-branch data check (see docs/multi-branch-deploy.md)
 php artisan optimize:clear             # after config/route changes
 ```
 
-**Test baseline (2026-12-05):** 40 pass, 9 fail. The 9 failures are Breeze scaffold tests
+**Test baseline (2026-12-13):** 77 pass, 9 fail. The 9 failures are Breeze scaffold tests
 (auth screens rendering, `ProfileTest` 403 because of `users.profile_update`) — they were failing
-before multi-branch work. `tests/Feature/InvoiceFlowTest.php` is the reference for how to write tests here.
+before multi-branch work. `tests/Feature/MultiBranchTest.php` is the reference for how to write tests here.
 
 Seeded logins (`UserSeeder`, password `12345678`): `super_admin@tijaraterp.com` (no branch);
 branch 1: `admin@tijaraterp.com`, `accountant@tijaraterp.com`; branch 2 (local env only):
@@ -81,17 +79,17 @@ Never print or commit `.env` (it holds real credentials).
 
 ```
 app/
-  Enums/            PartyType, PurchaseStatus, Sensitivity, StatusType, UserRole (label()/options() helpers)
-  Http/Controllers/ Resource controllers; AccountingReports/*, Reports/*, Api/* (Sanctum: cities, markas)
+  Enums/            PartyType, Sensitivity, UserRole (label()/options() helpers)
+  Http/Controllers/ Resource controllers; AccountingReports/*, Api/* (Sanctum: cities)
   Http/Requests/    FormRequests (authorize() returns true; auth is done by middleware/policies)
   Models/           Eloquent models; Models/Scopes/ for global scope classes
   Policies/         PartyPolicy, JournalEntryPolicy (auto-discovered)
-  Services/         InvoiceService, JournalEntryService, MediaService (business logic)
+  Services/         JournalEntryService, MediaService (business logic)
   Traits/           HasUserstamps (created_by/updated_by), FilterByBranch (branch scoping — see §7)
   View/Components/  BranchSelect, BranchSwitcher, CitySelect, IsActiveSwitch, SensitivitySelector, SortBy
 database/
   migrations/       dated 2026_* ; one migration per table; add_system_wide_indexes
-  seeders/          Company, Branch, User(+roles), Permission, City, Status
+  seeders/          Company, Branch, User(+roles), Permission, RolePermission, City
 resources/views/
   layouts/          app (main), partials/{head,header,sidebar,footer}, print_pdf, iframe, guest
   <module>/         index, create, edit, show, _form, _actions (snake_case folders)
@@ -99,7 +97,7 @@ resources/views/
   components/       blade side of View/Components
 lang/{en,ur}/messages.php   sidebar/menu labels (English + Urdu)
 routes/web.php      everything inside one Route::middleware('auth')->group
-routes/api.php      Sanctum-protected cities/markas + public demo-request
+routes/api.php      Sanctum-protected cities + public demo-request
 ```
 
 ## 5. Roles & permissions
@@ -119,16 +117,14 @@ routes/api.php      Sanctum-protected cities/markas + public demo-request
   ```
   Views guard UI with `@can('parties.create')`. Record-level checks use policies:
   `$this->authorize('update', $party);`
-- Accounting permission names were aligned with `PermissionSeeder` in Phase 0. Still unseeded
-  (inventory, out of scope): `reports.inventory`; Status, LotInventory and InvoiceDetail
-  controllers have no permission middleware.
+- Accounting permission names were aligned with `PermissionSeeder` in Phase 0.
 
 ## 6. Coding style — follow it exactly
 
 ### Controllers
 - Resource controllers (`Route::resource`). Unused actions are kept and `abort(404);`.
 - Permission middleware in `__construct()` (see above). Services are injected with
-  constructor promotion: `public function __construct(private InvoiceService $invoiceService)`.
+  constructor promotion: `public function __construct(protected JournalEntryService $journalEntryService)`.
 - **List pages**: `index()` returns the Blade view; the same action serves DataTables when
   `$request->ajax()`:
   ```php
@@ -154,17 +150,17 @@ routes/api.php      Sanctum-protected cities/markas + public demo-request
 - Views always get a `'title' => '...'` key.
 - Two save styles exist — use the one the module already uses:
   1. Classic form POST → `redirect()->route('x.index')->with('success', 'X created successfully.')`
-     (parties, branches, markas, purchases).
-  2. AJAX modal → JSON (users, journal entries, invoices, purchase details/timelines).
+     (parties, branches, cities).
+  2. AJAX modal → JSON (users, journal entries).
      Prefer the base-controller helpers with named arguments:
      ```php
      return $this->successResponse(data: null, message: 'Journal entry deleted successfully!');
-     return $this->errorResponse('Purchase cannot be deleted as it has been sold.', 400);
+     return $this->errorResponse('An error occurred while fetching data: ' . $e->getMessage(), 500);
      ```
 - Validation: FormRequest classes in `app/Http/Requests` (array rule syntax, `messages()` for
   custom text) or inline `$request->validate([...])` for small master-data controllers.
-- Multi-table writes go in `DB::transaction(...)` or `DB::beginTransaction()/commit()/rollBack()`
-  (InvoiceController). Business logic lives in `app/Services`, not in models.
+- Multi-table writes go in `DB::transaction(...)` (see `PartyController::store()`). Business logic
+  lives in `app/Services`, not in models.
 - `try { ... } catch (\Exception $e) { return response()->json(['status' => 'error', 'message' => '...' . $e->getMessage()], 500); }`
   is the existing pattern around DataTables endpoints.
 
@@ -175,7 +171,7 @@ routes/api.php      Sanctum-protected cities/markas + public demo-request
 - Relations are plain methods (`belongsTo`, `hasMany`), return types optional.
 - Cross-cutting behaviour goes in a trait in `app/Traits` with `boot{TraitName}()`
   (`HasUserstamps`) or a scope class in `app/Models/Scopes` implementing `Scope` (`SensitivityScope`).
-- Aggregate totals are recalculated by model methods: `Purchase::syncTotal()`, `Invoice::syncTotals()`.
+- Running balances are never stored: they are summed from `journal_entries` (see `JournalEntryService`).
 - Name-like attributes are normalised with `Attribute::make(set: ...)` (`ucwords(strtolower())`).
 
 ### Migrations
@@ -214,7 +210,7 @@ Compare roles with the enum: `$user->hasRole(UserRole::SUPER_ADMIN)`.
 
 ### Tests
 Pest, `uses(RefreshDatabase::class)`, helper functions at top of file, `describe()` groups,
-factories for Branch/Party/Purchase/PurchaseDetail/Invoice/User. Roles and permissions are
+factories for Branch/Party/User. Roles and permissions are
 created on the fly inside the test (`Role::firstOrCreate`, `forgetCachedPermissions()`).
 
 ### General
@@ -236,11 +232,8 @@ Full plan, audit and file checklist: **`docs/multi-branch-plan.md`**.
   super-admins or users in another branch).
 - **manager / accountant / staff** — tied to one branch, permission-driven.
 
-**Scope: accounting only.** Multi-branch work covers the models `Branch`, `User`, `Party`,
-`JournalEntry` and the screens/reports built on them. **The inventory module is out of scope —
-do not touch** `Purchase`, `PurchaseDetail`, `PurchaseTimeline`, `Invoice`, `InvoiceDetail`,
-`Marka`, `Status`, `InvoiceService` or the Lot Inventory report. They stay unscoped and
-`InvoiceFlowTest` must stay green.
+**Scope:** multi-branch covers the models `Branch`, `User`, `Party`, `JournalEntry` and the
+screens/reports built on them. `MultiBranchTest` must stay green.
 
 **Branch-owned tables** (`branch_id` column, scoped by `FilterByBranch` / `BranchScope`):
 `parties`, `journal_entries`. A journal entry always takes its party's `branch_id`.

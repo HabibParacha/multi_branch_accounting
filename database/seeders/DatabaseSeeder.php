@@ -20,7 +20,6 @@ class DatabaseSeeder extends Seeder
             PermissionSeeder::class,
             RolePermissionSeeder::class,
             CitySeeder::class,
-            StatusSeeder::class,
         ]);
 
         if(app()->isLocal())
@@ -28,7 +27,6 @@ class DatabaseSeeder extends Seeder
             $this->call([
                 // PartySeeder::class,
                 // JournalEntrySeeder::class,
-                // MarkaSeeder::class,
             ]);
         }
     

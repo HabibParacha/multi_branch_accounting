@@ -9,8 +9,8 @@ class MediaController extends Controller
 {
     public function __construct()
     {
-        // Shared by journal entry and purchase attachments
-        $this->middleware('permission:journal_entries.media_delete|purchases.media_delete')->only('destroy');
+        // Used by journal entry attachments
+        $this->middleware('permission:journal_entries.media_delete')->only('destroy');
     }
 
     /**
